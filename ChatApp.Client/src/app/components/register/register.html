@@ -1,0 +1,256 @@
+<div
+  class="container-fluid vh-100 d-flex align-items-center justify-content-center bg-light"
+>
+  <div class="row w-100">
+    <div class="col-12 col-md-8 col-lg-6 mx-auto">
+      <div class="card shadow">
+        <div class="card-body p-5">
+          <!-- Header -->
+          <div class="text-center mb-4">
+            <i class="fas fa-user-plus fa-3x text-primary mb-3"></i>
+            <h2 class="h3 mb-3 fw-normal">Join ChatApp</h2>
+            <p class="text-muted">Create your account and start chatting!</p>
+          </div>
+
+          <!-- Alert for errors/success -->
+          @if (errorMessage) {
+            <alert
+              type="danger"
+              [dismissible]="true"
+              (onClosed)="errorMessage = ''"
+            >
+              <i class="fas fa-exclamation-circle me-2"></i>{{ errorMessage }}
+            </alert>
+          }
+
+          @if (successMessage) {
+            <alert
+              type="success"
+              [dismissible]="true"
+              (onClosed)="successMessage = ''"
+            >
+              <i class="fas fa-check-circle me-2"></i>{{ successMessage }}
+            </alert>
+          }
+
+          <!-- Registration Form -->
+          <form (ngSubmit)="onRegister()" #registerForm="ngForm">
+            <div class="mb-3">
+              <label for="fullName" class="form-label">
+                <i class="fas fa-user me-1"></i>Full Name
+              </label>
+              <input
+                type="text"
+                class="form-control"
+                id="fullName"
+                name="fullName"
+                [(ngModel)]="registerData.fullName"
+                required
+                minlength="2"
+                #fullName="ngModel"
+                placeholder="Enter your full name"
+                [class.is-invalid]="fullName.invalid && fullName.touched"
+              />
+              @if (fullName.invalid && fullName.touched) {
+                <div class="invalid-feedback">
+                  Full name must be at least 2 characters.
+                </div>
+              }
+            </div>
+
+            <div class="mb-3">
+              <label for="email" class="form-label">
+                <i class="fas fa-envelope me-1"></i>Email address
+              </label>
+              <input
+                type="email"
+                class="form-control"
+                id="email"
+                name="email"
+                [(ngModel)]="registerData.email"
+                required
+                email
+                #email="ngModel"
+                placeholder="john@example.com"
+                [class.is-invalid]="email.invalid && email.touched"
+              />
+              @if (email.invalid && email.touched) {
+                <div class="invalid-feedback">
+                  Please enter a valid email address.
+                </div>
+              }
+            </div>
+
+            <div class="mb-3">
+              <label for="phoneNumber" class="form-label">
+                <i class="fas fa-phone me-1"></i>Phone Number
+              </label>
+              <input
+                type="tel"
+                class="form-control"
+                id="phoneNumber"
+                name="phoneNumber"
+                [(ngModel)]="registerData.phoneNumber"
+                required
+                pattern="[0-9]{11,15}"
+                #phoneNumber="ngModel"
+                placeholder="012055926527"
+                [class.is-invalid]="phoneNumber.invalid && phoneNumber.touched"
+              />
+              @if (phoneNumber.invalid && phoneNumber.touched) {
+                <div class="invalid-feedback">
+                  Please enter a valid phone number (11-15 digits).
+                </div>
+              }
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="password" class="form-label">
+                  <i class="fas fa-lock me-1"></i>Password
+                </label>
+                <div class="input-group">
+                  <input
+                    [type]="showPassword ? 'text' : 'password'"
+                    class="form-control"
+                    id="password"
+                    name="password"
+                    [(ngModel)]="registerData.password"
+                    required
+                    minlength="8"
+                    #password="ngModel"
+                    placeholder="Create password"
+                    [class.is-invalid]="password.invalid && password.touched"
+                  />
+                  <button
+                    class="btn btn-outline-secondary"
+                    type="button"
+                    (click)="togglePasswordVisibility()"
+                  >
+                    <i
+                      class="fas"
+                      [class.fa-eye]="!showPassword"
+                      [class.fa-eye-slash]="showPassword"
+                    ></i>
+                  </button>
+                </div>
+                @if (password.invalid && password.touched) {
+                  <div class="invalid-feedback">
+                    Password must be at least 8 characters long.
+                  </div>
+                }
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label for="confirmPassword" class="form-label">
+                  <i class="fas fa-lock me-1"></i>Confirm Password
+                </label>
+                <input
+                  type="password"
+                  class="form-control"
+                  id="confirmPassword"
+                  name="confirmPassword"
+                  [(ngModel)]="registerData.confirmPassword"
+                  required
+                  #confirmPassword="ngModel"
+                  placeholder="Confirm password"
+                  [class.is-invalid]="
+                    (confirmPassword.invalid && confirmPassword.touched) ||
+                    passwordMismatch
+                  "
+                />
+                @if (passwordMismatch) {
+                  <div class="invalid-feedback">
+                    Passwords do not match.
+                  </div>
+                }
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="profileImage" class="form-label">
+                <i class="fas fa-image me-1"></i>Profile Image (Optional)
+              </label>
+              <input
+                type="file"
+                class="form-control"
+                id="profileImage"
+                name="profileImage"
+                accept="image/*"
+                (change)="onFileSelected($event)"
+                #profileImage
+              />
+              <div class="form-text">
+                Choose a profile picture (JPG, PNG, GIF - Max 5MB)
+              </div>
+
+              <!-- Image Preview -->
+              @if (selectedFile && imagePreview) {
+                <div class="mt-2">
+                  <img
+                    [src]="imagePreview"
+                    alt="Profile preview"
+                    class="img-thumbnail"
+                    style="max-width: 150px; max-height: 150px"
+                  />
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-outline-danger ms-2"
+                    (click)="removeImage()"
+                  >
+                    <i class="fas fa-times"></i> Remove
+                  </button>
+                </div>
+              }
+            </div>
+
+            <div class="mb-3">
+              <div class="form-check">
+                <input
+                  type="checkbox"
+                  class="form-check-input"
+                  id="agreeTerms"
+                  [(ngModel)]="registerData.agreeTerms"
+                  name="agreeTerms"
+                  required
+                />
+                <label class="form-check-label" for="agreeTerms">
+                  I agree to the
+                  <a href="#" class="text-decoration-none">Terms of Service</a>
+                  and
+                  <a href="#" class="text-decoration-none">Privacy Policy</a>
+                </label>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              class="btn btn-primary btn-lg w-100 mb-3"
+              [disabled]="registerForm.invalid || passwordMismatch || isLoading"
+            >
+              @if (isLoading) {
+                <span class="spinner-border spinner-border-sm me-2"></span>
+              }
+              @if (!isLoading) {
+                <i class="fas fa-user-plus me-2"></i>
+              }
+              {{ isLoading ? "Creating Account..." : "Create Account" }}
+            </button>
+          </form>
+
+          <!-- Footer -->
+          <div class="text-center">
+            <span class="text-muted">Already have an account? </span>
+            <a
+              href="#"
+              class="text-decoration-none"
+              (click)="switchToLogin($event)"
+            >
+              Sign in here
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

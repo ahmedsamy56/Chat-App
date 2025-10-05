@@ -1,0 +1,17 @@
+{
+  "dependencies": {
+    "@angular/core": "^20.2.3",
+    "@angular/forms": "^20.2.3",
+    "@angular/router": "^20.2.3",
+    "init": "^0.1.2"
+  },
+  "name": "chatapp.client",
+  "version": "1.0.0",
+  "description": "This is the Angular frontend application for the ChatApp project, built with Angular 20 and Bootstrap 5.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC"
+}

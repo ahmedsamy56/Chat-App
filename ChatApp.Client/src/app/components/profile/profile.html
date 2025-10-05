@@ -1,0 +1,90 @@
+<div class="container py-4">
+  <div class="card shadow-sm">
+    <div class="card-header bg-white">
+      <h5 class="mb-0">Edit Profile</h5>
+    </div>
+    <div class="card-body">
+      <div class="text-center mb-3">
+        <img [src]="getDisplayImage()" class="rounded-circle" style="width: 80px; height: 80px; object-fit: cover;" />
+        <div class="mt-2">
+          <input type="file" #fileInput (change)="onFileSelected($event)" accept="image/*" style="display: none;" />
+          <button class="btn btn-sm btn-outline-primary" (click)="fileInput.click()">
+            <i class="fas fa-camera"></i> Change Photo
+          </button>
+          @if (selectedFile) {
+            <div class="mt-1">
+              <small class="text-muted">Selected: {{ selectedFile.name }}</small>
+            </div>
+          }
+        </div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Full Name</label>
+        <input type="text" class="form-control" [(ngModel)]="fullName" />
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-control" [(ngModel)]="email" disabled />
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Phone Number</label>
+        <input type="text" class="form-control" [(ngModel)]="phoneNumber" />
+      </div>
+
+      <div class="d-flex gap-2">
+        <button class="btn btn-primary" (click)="save()" [disabled]="isLoading">
+          @if (isLoading) {
+            <span class="spinner-border spinner-border-sm me-2"></span>
+          }
+          Save Profile
+        </button>
+        <button class="btn btn-secondary" (click)="cancel()" [disabled]="isLoading">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Change Password Section -->
+  <div class="card shadow-sm mt-4">
+    <div class="card-header bg-white">
+      <h5 class="mb-0">Change Password</h5>
+    </div>
+    <div class="card-body">
+      <div class="mb-3">
+        <label class="form-label">Current Password</label>
+        <input type="password" class="form-control" [(ngModel)]="currentPassword" />
+      </div>
+      <div class="mb-3">
+        <label class="form-label">New Password</label>
+        <input type="password" class="form-control" [(ngModel)]="newPassword" />
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Confirm New Password</label>
+        <input type="password" class="form-control" [(ngModel)]="confirmPassword" />
+      </div>
+      <!-- Validation Errors -->
+      @if (passwordErrors.length > 0) {
+        <div class="alert" 
+             [class.alert-danger]="!passwordErrors[0].includes('successfully')"
+             [class.alert-success]="passwordErrors[0].includes('successfully')">
+          <ul class="mb-0">
+            @for (error of passwordErrors; track error) {
+              <li>{{ error }}</li>
+            }
+          </ul>
+        </div>
+      }
+
+      <div class="d-flex gap-2">
+        <button class="btn btn-warning" (click)="changePassword()" [disabled]="isLoading || !isPasswordFormValid()">
+          @if (isLoading) {
+            <span class="spinner-border spinner-border-sm me-2"></span>
+          }
+          Change Password
+        </button>
+        <button class="btn btn-secondary" (click)="clearPasswordFields()" [disabled]="isLoading">Clear</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+

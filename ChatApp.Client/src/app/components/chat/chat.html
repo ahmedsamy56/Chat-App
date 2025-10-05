@@ -1,0 +1,193 @@
+<div class="chat-container" [class.mobile-layout]="isMobile">
+  <!-- Desktop Sidebar -->
+  @if (!isMobile) {
+  <app-chat-users
+    class="sidebar"
+    (userSelected)="onUserSelected()"
+  ></app-chat-users>
+  }
+
+  <!-- Mobile User Selection Screen -->
+  @if (isMobile && showUserSelection) {
+  <div class="mobile-user-selection">
+    <app-chat-users
+      class="mobile-sidebar"
+      (userSelected)="onUserSelected()"
+    ></app-chat-users>
+  </div>
+  }
+
+  <!-- Chat Area -->
+  <div class="chat-area" [class.hidden]="isMobile && showUserSelection">
+    <!-- Welcome Placeholder -->
+    @if (!signalRService.currentReceiverId) {
+    <div class="welcome-placeholder">
+      <div class="card text-center border-0 shadow-sm">
+        <div class="card-body py-5">
+          <i class="fas fa-comments fa-4x text-primary mb-4"></i>
+          <h3 class="text-muted mb-3">Welcome to ChatApp</h3>
+          <p class="text-muted mb-0">
+            Select a user from the sidebar to start chatting
+          </p>
+        </div>
+      </div>
+    </div>
+    }
+
+    <!-- Chat Window -->
+    @if (signalRService.currentReceiverId) {
+    <div class="chat-window">
+      <!-- Mobile Back Button -->
+      @if (isMobile) {
+      <div class="mobile-chat-header">
+        <button class="back-btn" (click)="onBackToUsers()">
+          <i class="fas fa-arrow-left"></i>
+        </button>
+        <div class="mobile-chat-info">
+          <img
+            [src]="getUserImage(signalRService.receiverDetails?.profileImage)"
+            [alt]="signalRService.receiverDetails?.fullName"
+            class="mobile-chat-avatar"
+          />
+          <div class="mobile-chat-details">
+            <h6 class="mb-0 fw-bold">
+              {{ signalRService.receiverDetails?.fullName }}
+            </h6>
+            <small class="text-muted">
+              {{ signalRService.isReceiverOnline() ? "Online" : "Offline" }}
+            </small>
+          </div>
+        </div>
+      </div>
+      }
+
+      <!-- Desktop Chat Header -->
+      @if (!isMobile) {
+      <div class="card chat-header-card border-0 shadow-sm mb-0">
+        <div class="card-body py-3">
+          <div class="d-flex align-items-center">
+            <div class="position-relative me-3">
+              <img
+                [src]="
+                  getUserImage(signalRService.receiverDetails?.profileImage)
+                "
+                [alt]="signalRService.receiverDetails?.fullName"
+                class="chat-avatar rounded-circle"
+              />
+              <span
+                [class]="
+                  signalRService.isReceiverOnline()
+                    ? 'badge bg-success'
+                    : 'badge bg-secondary'
+                "
+                class="position-absolute top-0 start-100 translate-middle p-1 border border-light rounded-circle"
+              >
+                <span class="visually-hidden">Status</span>
+              </span>
+            </div>
+            <div class="flex-grow-1">
+              <h6 class="mb-1 fw-bold">
+                {{ signalRService.receiverDetails?.fullName }}
+              </h6>
+              <small class="text-muted d-block">{{
+                signalRService.receiverDetails?.email
+              }}</small>
+              <span
+                [class]="
+                  signalRService.isReceiverOnline()
+                    ? 'badge bg-success'
+                    : 'badge bg-secondary'
+                "
+                class="mt-1"
+              >
+                {{ signalRService.isReceiverOnline() ? "Online" : "Offline" }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+      }
+
+      <!-- Messages Area -->
+      <div class="messages-container">
+        <div class="messages" #messagesContainer (scroll)="onScroll()">
+          @for (message of signalRService.messages; track
+          trackByMessageId($index, message)) {
+          <div
+            class="message-wrapper"
+            [class.message-sent]="isCurrentUserMessage(message.senderId)"
+            [class.message-received]="!isCurrentUserMessage(message.senderId)"
+          >
+            <div
+              class="card message-card border-0 shadow-sm"
+              [class.bg-primary]="isCurrentUserMessage(message.senderId)"
+              [class.bg-light]="!isCurrentUserMessage(message.senderId)"
+            >
+              <div class="card-body py-2 px-3">
+                <div class="message-content">
+                  <p
+                    class="mb-1"
+                    [class.text-white]="isCurrentUserMessage(message.senderId)"
+                    [class.text-dark]="!isCurrentUserMessage(message.senderId)"
+                  >
+                    {{ message.content }}
+                  </p>
+                  <div
+                    class="message-meta d-flex justify-content-between align-items-center"
+                  >
+                    <small
+                      class="message-time"
+                      [class.text-white-50]="
+                        isCurrentUserMessage(message.senderId)
+                      "
+                      [class.text-muted]="
+                        !isCurrentUserMessage(message.senderId)
+                      "
+                    >
+                      {{ message.timeSent | date : "short" }}
+                    </small>
+                    @if (isCurrentUserMessage(message.senderId)) {
+                    <span class="read-status">
+                      <i
+                        class="fas text-white-50"
+                        [class.fa-check]="!message.isRead"
+                        [class.fa-check-double]="message.isRead"
+                      ></i>
+                    </span>
+                    }
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          }
+        </div>
+      </div>
+
+      <!-- Message Composer -->
+      <div class="card composer-card border-0 shadow-sm mt-0">
+        <div class="card-body py-3">
+          <div class="input-group">
+            <input
+              type="text"
+              class="form-control border-0 bg-light"
+              [(ngModel)]="messageContent"
+              (keydown.enter)="sendMessage()"
+              placeholder="Type your message..."
+              aria-label="Message input"
+            />
+            <button
+              class="btn btn-primary"
+              type="button"
+              (click)="sendMessage()"
+              [disabled]="!messageContent.trim()"
+            >
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    }
+  </div>
+</div>

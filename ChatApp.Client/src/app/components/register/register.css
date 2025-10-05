@@ -1,0 +1,13 @@
+.vh-100 {
+  min-height: 100vh;
+}
+.card {
+  border: none;
+  border-radius: 1rem;
+}
+.form-control {
+  border-radius: 0.5rem;
+}
+.btn-lg {
+  border-radius: 0.5rem;
+}

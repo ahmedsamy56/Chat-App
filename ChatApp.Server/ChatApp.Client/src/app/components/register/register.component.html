@@ -1,0 +1,134 @@
+<div class="container-fluid">
+  <div class="row justify-content-center align-items-center min-vh-100">
+    <div class="col-md-6 col-lg-4">
+      <div class="card shadow">
+        <div class="card-body p-5">
+          <h2 class="text-center mb-4">Register</h2>
+          
+          <div *ngIf="errorMessage" class="alert alert-danger" role="alert">
+            {{ errorMessage }}
+          </div>
+
+          <div *ngIf="successMessage" class="alert alert-success" role="alert">
+            {{ successMessage }}
+          </div>
+
+          <form (ngSubmit)="onSubmit()" #registerForm="ngForm">
+            <div class="mb-3">
+              <label for="fullName" class="form-label">Full Name</label>
+              <input
+                type="text"
+                class="form-control"
+                id="fullName"
+                name="fullName"
+                [(ngModel)]="registerData.fullName"
+                required
+                minlength="2"
+                maxlength="50"
+                #fullName="ngModel"
+                [class.is-invalid]="fullName.invalid && fullName.touched"
+              >
+              <div *ngIf="fullName.invalid && fullName.touched" class="invalid-feedback">
+                <div *ngIf="fullName.errors?.['required']">Full name is required</div>
+                <div *ngIf="fullName.errors?.['minlength']">Full name must be at least 2 characters</div>
+                <div *ngIf="fullName.errors?.['maxlength']">Full name must not exceed 50 characters</div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="email" class="form-label">Email</label>
+              <input
+                type="email"
+                class="form-control"
+                id="email"
+                name="email"
+                [(ngModel)]="registerData.email"
+                required
+                email
+                #email="ngModel"
+                [class.is-invalid]="email.invalid && email.touched"
+              >
+              <div *ngIf="email.invalid && email.touched" class="invalid-feedback">
+                <div *ngIf="email.errors?.['required']">Email is required</div>
+                <div *ngIf="email.errors?.['email']">Please enter a valid email</div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="phoneNumber" class="form-label">Phone Number</label>
+              <input
+                type="tel"
+                class="form-control"
+                id="phoneNumber"
+                name="phoneNumber"
+                [(ngModel)]="registerData.phoneNumber"
+                required
+                pattern="^\+?\d{10,15}$"
+                #phoneNumber="ngModel"
+                [class.is-invalid]="phoneNumber.invalid && phoneNumber.touched"
+              >
+              <div *ngIf="phoneNumber.invalid && phoneNumber.touched" class="invalid-feedback">
+                <div *ngIf="phoneNumber.errors?.['required']">Phone number is required</div>
+                <div *ngIf="phoneNumber.errors?.['pattern']">Please enter a valid phone number</div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="password" class="form-label">Password</label>
+              <input
+                type="password"
+                class="form-control"
+                id="password"
+                name="password"
+                [(ngModel)]="registerData.password"
+                required
+                minlength="8"
+                #password="ngModel"
+                [class.is-invalid]="password.invalid && password.touched"
+              >
+              <div *ngIf="password.invalid && password.touched" class="invalid-feedback">
+                <div *ngIf="password.errors?.['required']">Password is required</div>
+                <div *ngIf="password.errors?.['minlength']">Password must be at least 8 characters</div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="confirmPassword" class="form-label">Confirm Password</label>
+              <input
+                type="password"
+                class="form-control"
+                id="confirmPassword"
+                name="confirmPassword"
+                [(ngModel)]="registerData.confirmPassword"
+                required
+                #confirmPassword="ngModel"
+                [class.is-invalid]="confirmPassword.invalid && confirmPassword.touched"
+              >
+              <div *ngIf="confirmPassword.invalid && confirmPassword.touched" class="invalid-feedback">
+                <div *ngIf="confirmPassword.errors?.['required']">Confirm password is required</div>
+              </div>
+              <div *ngIf="registerData.password !== registerData.confirmPassword && registerData.confirmPassword" class="text-danger small mt-1">
+                Passwords do not match
+              </div>
+            </div>
+
+            <div class="d-grid">
+              <button
+                type="submit"
+                class="btn btn-primary"
+                [disabled]="registerForm.invalid || isLoading || registerData.password !== registerData.confirmPassword"
+              >
+                <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2" role="status"></span>
+                {{ isLoading ? 'Registering...' : 'Register' }}
+              </button>
+            </div>
+          </form>
+
+          <div class="text-center mt-3">
+            <p class="mb-0">Already have an account? <a routerLink="/login" class="text-decoration-none">Login here</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

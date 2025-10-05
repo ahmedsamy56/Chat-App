@@ -1,0 +1,63 @@
+@import 'ngx-toastr/toastr';
+
+.toast-container {
+  position: fixed;
+  z-index: 9999;
+}
+
+.toast-top-right {
+  top: 12px;
+  right: 12px;
+}
+
+.toast-success {
+  background-color: #28a745;
+  color: white;
+}
+
+.toast-error {
+  background-color: #dc3545;
+  color: white;
+}
+
+.toast-info {
+  background-color: #17a2b8;
+  color: white;
+}
+
+.toast-warning {
+  background-color: #ffc107;
+  color: #212529;
+}
+
+.toast-title {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.toast-message {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+
+@media (max-width: 768px) {
+  .toast-top-right {
+    top: 8px;
+    right: 8px;
+    left: 8px;
+  }
+  
+  .toast-container .toast {
+    margin-bottom: 8px;
+    border-radius: 8px;
+  }
+  
+  .toast-title {
+    font-size: 13px;
+  }
+  
+  .toast-message {
+    font-size: 12px;
+  }
+}

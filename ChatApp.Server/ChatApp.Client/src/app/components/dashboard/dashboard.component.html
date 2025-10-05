@@ -1,0 +1,90 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container">
+    <a class="navbar-brand" href="#">ChatApp</a>
+    <div class="navbar-nav ms-auto">
+      <div class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+          <img *ngIf="currentUser?.profileImage" [src]="currentUser.profileImage" class="rounded-circle me-2" width="30" height="30" alt="Profile">
+          {{ currentUser?.fullName || 'User' }}
+        </a>
+        <ul class="dropdown-menu">
+          <li><a class="dropdown-item" href="#" (click)="logout()">Logout</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-md-8">
+      <div class="card">
+        <div class="card-header">
+          <h4>Welcome, {{ currentUser?.fullName }}!</h4>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-4">
+              <img *ngIf="currentUser?.profileImage" [src]="currentUser.profileImage" class="img-fluid rounded" alt="Profile Image">
+              <div *ngIf="!currentUser?.profileImage" class="bg-secondary rounded d-flex align-items-center justify-content-center" style="height: 200px;">
+                <i class="bi bi-person-circle fs-1 text-white"></i>
+              </div>
+            </div>
+            <div class="col-md-8">
+              <h5>User Information</h5>
+              <table class="table table-borderless">
+                <tr>
+                  <td><strong>Name:</strong></td>
+                  <td>{{ currentUser?.fullName }}</td>
+                </tr>
+                <tr>
+                  <td><strong>Email:</strong></td>
+                  <td>{{ currentUser?.email }}</td>
+                </tr>
+                <tr>
+                  <td><strong>Phone:</strong></td>
+                  <td>{{ currentUser?.phoneNumber }}</td>
+                </tr>
+                <tr>
+                  <td><strong>Roles:</strong></td>
+                  <td>
+                    <span *ngFor="let role of currentUser?.roles" class="badge bg-secondary me-1">
+                      {{ role }}
+                    </span>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-header">
+          <h5>Quick Actions</h5>
+        </div>
+        <div class="card-body">
+          <div class="d-grid gap-2">
+            <button class="btn btn-outline-primary">Start Chat</button>
+            <button class="btn btn-outline-secondary">View Profile</button>
+            <button class="btn btn-outline-info">Settings</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt-3">
+        <div class="card-header">
+          <h5>Token Information</h5>
+        </div>
+        <div class="card-body">
+          <small class="text-muted">
+            <strong>Access Token:</strong> {{ getTokenPreview() }}<br>
+            <strong>Token Expires:</strong> {{ getTokenExpiration() }}
+          </small>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

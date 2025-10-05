@@ -1,0 +1,90 @@
+<div class="sidebar">
+  <div class="sidebar-header">
+    <h5><i class="fas fa-comments"></i> Chat Users</h5>
+    <div class="tabs">
+      <button
+        class="tab-btn"
+        [class.active]="currentTab === 'chats'"
+        (click)="switchTab('chats')"
+      >
+        Chats
+      </button>
+      <button
+        class="tab-btn"
+        [class.active]="currentTab === 'discover'"
+        (click)="switchTab('discover')"
+      >
+        Discover
+      </button>
+    </div>
+  </div>
+
+  <div class="search-container">
+    <input
+      type="text"
+      [(ngModel)]="searchTerm"
+      (ngModelChange)="onSearchChange()"
+      placeholder="Search users..."
+      class="search-input"
+    />
+    <i class="fas fa-search search-icon"></i>
+  </div>
+
+  @if (currentTab === 'chats') {
+  <div class="users-list">
+    <div class="section-title">Recent</div>
+    @for (user of filtered; track user.id) {
+    <div class="user-item" (click)="selectUser(user)">
+      <div class="avatar-container">
+        <img
+          [src]="getUserImage(user.profileImage)"
+          [alt]="user.fullName"
+          class="avatar"
+        />
+      </div>
+
+      <div class="info">
+        <div class="name-row">
+          <span class="name">{{ user.fullName }}</span>
+          @if (user.unreadMessagesCount && user.unreadMessagesCount > 0) {
+          <span class="unread-badge">{{ user.unreadMessagesCount }}</span>
+          }
+        </div>
+        <div class="email">{{ user.email }}</div>
+      </div>
+    </div>
+    }
+  </div>
+  } @if (currentTab === 'discover') {
+  <div class="users-list">
+    <div class="section-title">Search Results</div>
+    @for (user of searchResults; track user.id) {
+    <div class="user-item" (click)="selectUser(user)">
+      <div class="avatar-container">
+        <img
+          [src]="getUserImage(user.profileImage)"
+          [alt]="user.fullName"
+          class="avatar"
+        />
+      </div>
+
+      <div class="info">
+        <div class="name-row">
+          <span class="name">{{ user.fullName }}</span>
+        </div>
+        <div class="email">{{ user.email }}</div>
+      </div>
+    </div>
+    }
+  </div>
+  }
+
+  <div class="sidebar-footer">
+    <button (click)="openProfile()" class="profile-btn">
+      <i class="fas fa-user-edit"></i> Profile
+    </button>
+    <button (click)="logout()" class="logout-btn">
+      <i class="fas fa-sign-out-alt"></i> Logout
+    </button>
+  </div>
+</div>
